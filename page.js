@@ -118,20 +118,23 @@ if (contact && window.fetch && window.AbortController) {
         return;
       }
     }
-    const data = Object.fromEntries(new FormData(contact));
-    for (const field of fields) data[field.name] = field.value.trim();
+    const data = new URLSearchParams(new FormData(contact));
+    for (const field of fields) data.set(field.name, field.value.trim());
     const endpoint = new URL(contact.action);
     endpoint.pathname = '/ajax' + endpoint.pathname;
     const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 25000);
+    const slow = setTimeout(() => {
+      notifySender('pending', 'Still waiting for confirmation. Please keep this page open.');
+    }, 12000);
+    const timer = setTimeout(() => controller.abort(), 90000);
     send.disabled = true;
     fields.forEach(field => { field.readOnly = true; });
     notifySender('pending', 'Sending your message…');
     try {
       const response = await fetch(endpoint, {
         method: 'POST',
-        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
-        body: JSON.stringify(data),
+        headers: {Accept: 'application/json'},
+        body: data,
         signal: controller.signal,
         credentials: 'omit'
       });
@@ -143,8 +146,9 @@ if (contact && window.fetch && window.AbortController) {
       contact.reset();
       notifySender('success', 'Thank you. Your message has been sent.');
     } catch {
-      notifySender('error', 'I couldn’t confirm delivery. Your message is still here. Please try again or email me directly.');
+      notifySender('error', 'Delivery is unconfirmed. Your message is still here. You can also email me directly.');
     } finally {
+      clearTimeout(slow);
       clearTimeout(timer);
       fields.forEach(field => { field.readOnly = false; });
       send.disabled = false;
