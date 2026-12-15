@@ -94,23 +94,32 @@ route.forEach(([u,v],i)=>{
   point(x,y,r,'#df5724');
 });
 
-// Keep the standard POST as a fallback for browsers without JavaScript.
+// Keep the standard form action for browsers without JavaScript.
 const contact = document.querySelector('#contact-form');
-if (contact && window.fetch && window.AbortController) {
+if (contact && window.XMLHttpRequest && window.FormData && window.URLSearchParams) {
   const statusLine = contact.querySelector('[role=status]');
   const send = contact.querySelector('button[type=submit]');
   const fields = [...contact.querySelectorAll('[required]')];
-  const notifySender = (state, text) => {
+  let pending = null;
+
+  function notifySender(state, text) {
     statusLine.dataset.state = state;
     statusLine.textContent = text;
-  };
+  }
+
   contact.addEventListener('input', event => {
     event.target.setCustomValidity('');
-    if (!send.disabled) notifySender('', '');
+    if (pending) {
+      // A late receipt must never erase a new draft.
+      pending.edited = true;
+    } else {
+      notifySender('', '');
+    }
   });
-  contact.addEventListener('submit', async event => {
+
+  contact.addEventListener('submit', event => {
     event.preventDefault();
-    if (send.disabled || contact.elements.namedItem('_honey').value) return;
+    if (pending || contact.elements.namedItem('_honey').value) return;
     for (const field of fields) {
       if (!field.value.trim()) {
         field.setCustomValidity('Please fill in this field.');
@@ -118,40 +127,71 @@ if (contact && window.fetch && window.AbortController) {
         return;
       }
     }
+
     const data = new URLSearchParams(new FormData(contact));
     for (const field of fields) data.set(field.name, field.value.trim());
     const endpoint = new URL(contact.action);
     endpoint.pathname = '/ajax' + endpoint.pathname;
-    const controller = new AbortController();
-    const slow = setTimeout(() => {
-      notifySender('pending', 'Still waiting for confirmation. Please keep this page open.');
-    }, 12000);
-    const timer = setTimeout(() => controller.abort(), 90000);
+    const request = new XMLHttpRequest();
+    const attempt = { uploaded: false, edited: false };
+    pending = attempt;
     send.disabled = true;
-    fields.forEach(field => { field.readOnly = true; });
     notifySender('pending', 'Sending your message…');
-    try {
-      const response = await fetch(endpoint, {
-        method: 'POST',
-        headers: {Accept: 'application/json'},
-        body: data,
-        signal: controller.signal,
-        credentials: 'omit'
-      });
-      const result = await response.json();
-      if (!response.ok || ![true, 'true'].includes(result.success) ||
-          /activat|confirm your email/i.test(result.message || '')) {
-        throw new Error('Submission not confirmed');
-      }
-      contact.reset();
-      notifySender('success', 'Thank you. Your message has been sent.');
-    } catch {
-      notifySender('error', 'Delivery is unconfirmed. Your message is still here. You can also email me directly.');
-    } finally {
+
+    // Keep listening for a late reply. A slow response is not a failed send.
+    const slow = setTimeout(() => {
+      notifySender('pending', attempt.uploaded
+        ? 'Waiting for a receipt. Please don’t send your message again.'
+        : 'Still connecting. Please keep this page open.');
+    }, 12000);
+
+    function finish(state, text) {
+      if (pending !== attempt) return;
       clearTimeout(slow);
-      clearTimeout(timer);
-      fields.forEach(field => { field.readOnly = false; });
+      pending = null;
       send.disabled = false;
+      if (state === 'success' && !attempt.edited) contact.reset();
+      notifySender(state, text);
+    }
+
+    function missingReceipt() {
+      if (attempt.uploaded) {
+        finish('notice', 'Your message left your browser and may already be in my inbox. Please don’t resend it yet.');
+      } else {
+        finish('error', 'Couldn’t connect. Check your connection and try again, or email me directly.');
+      }
+    }
+
+    // Upload completion alone cannot prove that the service accepted the message.
+    request.upload.onload = () => {
+      attempt.uploaded = true;
+      notifySender('pending', 'Waiting for confirmation…');
+    };
+    request.onerror = request.ontimeout = request.onabort = missingReceipt;
+    request.onload = () => {
+      const result = request.response;
+      const accepted = result?.success === true || result?.success === 'true';
+      const rejected = result?.success === false || result?.success === 'false';
+      const needsActivation = /activat|confirm your email/i.test(result?.message || '');
+      if (request.status >= 200 && request.status < 300 && accepted && !needsActivation) {
+        finish('success', attempt.edited
+          ? 'Thank you. Your original message was sent. Your edits are still here.'
+          : 'Thank you. Your message has been sent.');
+      } else if (rejected || needsActivation ||
+                 (request.status >= 400 && request.status < 500 && request.status !== 408)) {
+        finish('error', 'The form service didn’t accept your message. Please email me directly.');
+      } else {
+        missingReceipt();
+      }
+    };
+
+    try {
+      request.open('POST', endpoint.href);
+      request.responseType = 'json';
+      request.setRequestHeader('Accept', 'application/json');
+      request.send(data);
+    } catch {
+      missingReceipt();
     }
   });
 }
