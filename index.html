@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Parsa Shahkar | Computer Science</title>
+  <meta name="description" content="Parsa Shahkar studies reinforcement learning and algorithmic game theory at Amirkabir University of Technology and works on multi-agent scheduling at Sharif University of Technology.">
+  <meta name="theme-color" content="#fcfcfa">
+  <link rel="canonical" href="https://parsashahkar21.github.io/">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="page.js"></script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+  <symbol id="arrow" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+  <symbol id="email" viewBox="0 0 24 24"><rect x="2" y="4.5" width="20" height="15" rx="2"/><path d="m3 6 9 7 9-7"/></symbol>
+  <symbol id="download" viewBox="0 0 24 24"><path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4"/></symbol>
+  <symbol id="github" viewBox="0 0 24 24"><path stroke="none" fill="currentColor" d="M12 .7a11.5 11.5 0 0 0-3.63 22.41c.58.1.79-.25.79-.56v-2.14c-3.2.69-3.87-1.36-3.87-1.36-.52-1.32-1.28-1.67-1.28-1.67-1.04-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.74.4-1.25.73-1.53-2.56-.29-5.24-1.28-5.24-5.69 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.76 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.59.23 2.76.11 3.05a4.46 4.46 0 0 1 1.19 3.09c0 4.42-2.69 5.39-5.26 5.68.42.36.78 1.05.78 2.12v3.14c0 .31.21.67.79.56A11.5 11.5 0 0 0 12 .7Z"/></symbol>
+  <symbol id="up" viewBox="0 0 24 24"><path d="M12 21V3m-7 7 7-7 7 7"/></symbol>
+</svg>
+<a class="skip" href="#about">Skip to content</a>
+<header><div class="wrap bar">
+  <a class="brand" href="#about" aria-label="Parsa Shahkar, home"><img src="mark.svg" alt="" width="42" height="42"></a>
+  <nav aria-label="Main" id="nav">
+    <a href="#about" aria-current="location">About</a>
+    <a href="#research">Research</a>
+    <a href="#education">Education</a>
+    <a href="#teaching">Teaching</a>
+    <a href="#projects">Projects</a>
+  </nav>
+  <a class="cv" href="Parsa-Shahkar-CV.pdf" download>Download CV <svg aria-hidden="true"><use href="#download"/></svg></a>
+  <button type="button" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false" hidden><span></span><span></span></button>
+</div></header>
+<main class="wrap">
+  <section id="about">
+    <div class="intro">
+      <h1>Parsa Shahkar<span>.</span></h1>
+      <p>I’m a computer science undergraduate at <a href="https://aut.ac.ir/">Amirkabir University of Technology</a> in Tehran. My research focuses on <strong>reinforcement learning</strong> and <strong>algorithmic game theory</strong>.</p>
+      <p>At <a href="https://www.sharif.edu/">Sharif University of Technology</a>, I work with <a href="https://scholar.google.com/citations?user=8HsoXAUAAAAJ&amp;hl=en">Dr. Babak Khalaj</a> on how learning agents can share radio resources in 6G networks.</p>
+      <div class="social">
+        <a href="mailto:shahkarparsa@gmail.com"><svg aria-hidden="true"><use href="#email"/></svg>shahkarparsa@gmail.com</a>
+        <a href="https://github.com/parsashahkar21"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="ext" aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </div>
+    <div class="art" aria-hidden="true"><canvas width="1040" height="810"></canvas></div>
+  </section>
+
+  <section id="research">
+    <h2>Research</h2>
+    <article>
+      <img class="figure" src="scheduling.svg" width="220" height="148" alt="">
+      <div>
+        <div class="meta"><span>Ongoing research</span>Aug 2026 – present</div>
+        <h3>Multi-agent reinforcement learning for 6G network slicing</h3>
+        <p class="byline">AI and Wireless Systems Lab, Sharif University of Technology</p>
+        <p>I’m developing IBSched, a hierarchical scheduler that allocates radio resources across network slices and among users within each slice. I study how it adapts to new traffic and channel conditions.</p>
+        <details><summary>Research details</summary><p>The scheduler uses proximal policy optimization (PPO) at both levels. I use QuaDRiGa to model wireless channels and test whether scenario-aware observations, training curricula and experience reuse help agents learn from fewer interactions.</p></details>
+      </div>
+    </article>
+    <article>
+      <img class="figure" src="market.svg" width="220" height="148" alt="">
+      <div>
+        <div class="meta"><span>Under review</span>Submitted to AAMAS 2027</div>
+        <h3>Cost-Aware Participation and Pricing in Data Markets</h3>
+        <p class="byline">Parsa Shahkar · Sole author</p>
+        <p>What happens when sellers must pay to curate their data before entering a market? I show that a pure Nash equilibrium need not exist and derive additive approximation guarantees for two pricing rules.</p>
+        <details><summary>Research details</summary><p>I model participation as a strategic choice with a fixed curation cost. The additive guarantees hold for linear and convex piecewise-linear pricing. In general, no finite multiplicative approximation guarantee is possible.</p></details>
+      </div>
+    </article>
+    <article>
+      <img class="figure" src="splines.svg" width="220" height="148" alt="">
+      <div>
+        <div class="meta"><span>Under review</span>Submitted to CPAL 2027</div>
+        <h3>Parsimonious Architecture Selection for Kolmogorov–Arnold Networks under Limited Search Budgets</h3>
+        <p class="byline">Parsa Shahkar · First author</p>
+        <p>Across 33 regression tasks, we selected networks with 67.4% fewer parameters on average than the reference architecture, using at most three model fits per task.</p>
+        <details><summary>Research details</summary><p>We look for a small architecture whose error stays within a specified tolerance. We prove that the objective for selecting a portfolio of candidate architectures is submodular and derive approximation guarantees for greedy selection.</p></details>
+      </div>
+    </article>
+  </section>
+
+  <section id="education">
+    <h2>Education</h2>
+    <div class="row"><h3>B.Sc. in Computer Science</h3><span>Oct 2023 – Jul 2027 (expected)</span></div>
+    <p class="byline">Amirkabir University of Technology (Tehran Polytechnic)</p>
+    <p>Overall GPA <strong>17.27/20</strong> <span class="dot">·</span> Major GPA <strong>17.75/20</strong></p>
+    <p>Ranked 1,224th among more than 120,000 students in Iran’s 2023 national university entrance exam in mathematics and physics.</p>
+    <details><summary>Selected coursework</summary>
+      <dl>
+        <div><dt>Introduction to Probability</dt><dd>20/20</dd></div>
+        <div><dt>Foundations of Combinatorics</dt><dd>20/20</dd></div>
+        <div><dt>Linear Optimization</dt><dd>19.4/20</dd></div>
+        <div><dt>Data Structures</dt><dd>19.25/20</dd></div>
+        <div><dt>Artificial Intelligence</dt><dd>18.33/20</dd></div>
+        <div><dt>Design &amp; Analysis of Algorithms</dt><dd>18/20</dd></div>
+        <div><dt>Probability Theory</dt><dd>19/20</dd></div>
+        <div><dt>Computer Simulation</dt><dd>19.2/20</dd></div>
+      </dl>
+    </details>
+  </section>
+  <section id="teaching">
+    <h2>Teaching</h2>
+    <h3>Teaching assistant</h3>
+    <p class="byline">Department of Computer Science, Amirkabir University of Technology</p>
+    <ul class="courses">
+      <li><strong>Data Mining</strong><a href="https://scholar.google.com/citations?user=hGwu7KAAAAAJ&amp;hl=en">Dr. Behnam Yousefimehr</a><span>Oct 2026 – present</span></li>
+      <li><strong>Neural Networks</strong><a href="https://scholar.google.com/citations?user=35zq7c4AAAAJ&amp;hl=en">Dr. Fatemeh Shakeri</a><span>Oct 2026 – present</span></li>
+      <li><strong>Artificial Intelligence</strong><a href="https://scholar.google.com/citations?hl=en&amp;user=b7lfEJwAAAAJ">Dr. Ghatee</a><span>Sep 2025 – Jun 2026</span></li>
+      <li><strong>Data Structures</strong><a href="https://scholar.google.com/citations?user=AdKve94AAAAJ&amp;hl=en">Dr. Mahsa Saadat</a><span>Jan – Jun 2025</span></li>
+    </ul>
+    <div class="row"><h3>Python programming instructor</h3><span>May – Jul 2023</span></div>
+    <p class="byline"><a href="https://abarkelas.ir/">AbarKelas</a></p>
+  </section>
+  <section id="projects">
+    <h2>Selected projects</h2>
+    <div class="projects">
+      <div><h3><a href="https://github.com/parsashahkar21/banditbook">BanditBook <svg class="ext" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+      <p>Python implementations of multi-armed bandit algorithms from Lattimore and Szepesvári’s <em>Bandit Algorithms</em>, with configurable benchmarks and cumulative regret plots.</p></div>
+      <div><h3><a href="https://github.com/paniizz/sudoku-mnist-multitask">Sudoku-MNIST <svg class="ext" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+      <p>A 16,146-parameter convolutional network that predicts missing digits, sort order and sums from 3 × 3 grids of handwritten digits.</p></div>
+      <div><h3><a href="https://github.com/parsashahkar21/palindrome-modadd">Sequence learning <svg class="ext" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+      <p>A comparison of recurrent networks and Transformers on palindrome classification and modular addition using k-fold cross-validation.</p></div>
+      <div><h3><a href="https://github.com/parsashahkar21/Semantic-Plagiarism-Detection-Engine">Near-duplicate text detection <svg class="ext" aria-hidden="true"><use href="#arrow"/></svg></a></h3>
+      <p>A Python tool for finding similar documents in English and Persian using MinHash, TF-IDF-weighted SimHash and locality-sensitive hashing.</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><a href="mailto:shahkarparsa@gmail.com">shahkarparsa@gmail.com</a><a href="#about">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+</body>
+</html>

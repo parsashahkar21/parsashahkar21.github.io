@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 220 148" fill="none" stroke="#2854c3" stroke-linecap="round" stroke-linejoin="round">
+<defs><pattern id="dots" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".7" fill="#afc0e0" stroke="none"/></pattern></defs>
+<path fill="#f3f6fc" stroke="none" d="M0 0h220v148H0z"/><path fill="url(#dots)" stroke="none" d="M0 0h220v148H0z"/>
+<path d="M56 69l27 9v18l-27 9-27-9v-18Z" fill="#f2f6ff" stroke="#81a0e2"/>
+<path d="M83 96l27 9v18l-27 9-27-9v-18Z" fill="#f2f6ff" stroke="#81a0e2"/>
+<path d="M83 42l27 9v18l-27 9-27-9v-18Z" fill="#f2f6ff" stroke="#81a0e2"/>
+<path d="M110 69l27 9v18l-27 9-27-9v-18Z" fill="#dbe6ff" stroke="#81a0e2"/>
+<path d="M137 96l27 9v18l-27 9-27-9v-18Z" fill="#f2f6ff" stroke="#81a0e2"/>
+<path d="M137 42l27 9v18l-27 9-27-9v-18Z" fill="#f2f6ff" stroke="#81a0e2"/>
+<path d="M164 69l27 9v18l-27 9-27-9v-18Z" fill="#f2f6ff" stroke="#81a0e2"/>
+<path d="M110 39L38 59" stroke-dasharray="3 3" stroke="#537dd7"/>
+<circle cx="38" cy="59" r="4.3" fill="#2854c3" stroke="white" stroke-width="1.2"/>
+<path d="M110 39L58 93" stroke-dasharray="3 3" stroke="#537dd7"/>
+<circle cx="58" cy="93" r="4.3" fill="#2854c3" stroke="white" stroke-width="1.2"/>
+<path d="M110 39L94 113" stroke-dasharray="3 3" stroke="#537dd7"/>
+<circle cx="94" cy="113" r="4.3" fill="#2854c3" stroke="white" stroke-width="1.2"/>
+<path d="M110 39L153 118" stroke-dasharray="3 3" stroke="#537dd7"/>
+<circle cx="153" cy="118" r="4.3" fill="#2854c3" stroke="white" stroke-width="1.2"/>
+<path d="M110 39L183 83" stroke-dasharray="3 3" stroke="#537dd7"/>
+<circle cx="183" cy="83" r="4.3" fill="#2854c3" stroke="white" stroke-width="1.2"/>
+<path d="M110 39L153 55" stroke-dasharray="3 3" stroke="#537dd7"/>
+<circle cx="153" cy="55" r="4.3" fill="#2854c3" stroke="white" stroke-width="1.2"/>
+<path d="M100 90 110 39 120 90ZM104 71l16 19m-20 0 16-19-10-12h8l-10 12Z" stroke-width="1.6" fill="#f2f6ff"/>
+<path d="M102.5 32.25Q97.0 39 102.5 45.75" stroke-width="1.65"/>
+<path d="M117.5 32.25Q123.0 39 117.5 45.75" stroke-width="1.65"/>
+<path d="M97.25 27.525Q87.9 39 97.25 50.475" stroke-width="1.65"/>
+<path d="M122.75 27.525Q132.1 39 122.75 50.475" stroke-width="1.65"/>
+<path d="M92.0 22.799999999999997Q78.8 39 92.0 55.2" stroke-width="1.65"/>
+<path d="M128.0 22.799999999999997Q141.2 39 128.0 55.2" stroke-width="1.65"/>
+<circle cx="110" cy="39" r="5" fill="#df5724" stroke="white" stroke-width="1.2"/>
+</svg>
