@@ -1,5 +1,5 @@
 const menu = document.querySelector('nav');
-const toggle = document.querySelector('button');
+const toggle = document.querySelector('.bar button');
 const links = [...menu.querySelectorAll('a')];
 const sections = links.map(a => document.querySelector(a.hash));
 document.documentElement.classList.add('js');
@@ -93,3 +93,61 @@ route.forEach(([u,v],i)=>{
   point(x,y,r+1.4,'#fcfcfa');
   point(x,y,r,'#df5724');
 });
+
+// Keep the standard POST as a fallback for browsers without JavaScript.
+const contact = document.querySelector('#contact-form');
+if (contact && window.fetch && window.AbortController) {
+  const statusLine = contact.querySelector('[role=status]');
+  const send = contact.querySelector('button[type=submit]');
+  const fields = [...contact.querySelectorAll('[required]')];
+  const notifySender = (state, text) => {
+    statusLine.dataset.state = state;
+    statusLine.textContent = text;
+  };
+  contact.addEventListener('input', event => {
+    event.target.setCustomValidity('');
+    if (!send.disabled) notifySender('', '');
+  });
+  contact.addEventListener('submit', async event => {
+    event.preventDefault();
+    if (send.disabled || contact.elements.namedItem('_honey').value) return;
+    for (const field of fields) {
+      if (!field.value.trim()) {
+        field.setCustomValidity('Please fill in this field.');
+        field.reportValidity();
+        return;
+      }
+    }
+    const data = Object.fromEntries(new FormData(contact));
+    for (const field of fields) data[field.name] = field.value.trim();
+    const endpoint = new URL(contact.action);
+    endpoint.pathname = '/ajax' + endpoint.pathname;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 25000);
+    send.disabled = true;
+    fields.forEach(field => { field.readOnly = true; });
+    notifySender('pending', 'Sending your message…');
+    try {
+      const response = await fetch(endpoint, {
+        method: 'POST',
+        headers: {'Content-Type': 'application/json', 'Accept': 'application/json'},
+        body: JSON.stringify(data),
+        signal: controller.signal,
+        credentials: 'omit'
+      });
+      const result = await response.json();
+      if (!response.ok || ![true, 'true'].includes(result.success) ||
+          /activat|confirm your email/i.test(result.message || '')) {
+        throw new Error('Submission not confirmed');
+      }
+      contact.reset();
+      notifySender('success', 'Thank you. Your message has been sent.');
+    } catch {
+      notifySender('error', 'I couldn’t confirm delivery. Your message is still here. Please try again or email me directly.');
+    } finally {
+      clearTimeout(timer);
+      fields.forEach(field => { field.readOnly = false; });
+      send.disabled = false;
+    }
+  });
+}

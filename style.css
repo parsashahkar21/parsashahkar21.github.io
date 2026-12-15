@@ -82,10 +82,10 @@ footer a{font-size:14px}
   nav{order:3;gap:15px;flex-wrap:wrap}
   .js nav{position:absolute;top:100%;left:0;width:100%;padding:14px 5.5% 22px;background:var(--paper);border-bottom:1px solid var(--line);display:none}
   .js nav.open{display:grid;gap:3px;justify-items:start}
-  button:not([hidden]){display:grid;gap:6px;align-content:center;justify-content:center;background:none;border:0;width:40px;height:44px;margin:0 -8px 0 -7px;cursor:pointer}
-  button span{width:22px;height:2px;background:var(--ink)}
-  button[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
-  button[aria-expanded=true] span+span{transform:translateY(-4px) rotate(-45deg)}
+  .bar button:not([hidden]){display:grid;gap:6px;align-content:center;justify-content:center;background:none;border:0;width:40px;height:44px;margin:0 -8px 0 -7px;cursor:pointer}
+  .bar button span{width:22px;height:2px;background:var(--ink)}
+  .bar button[aria-expanded=true] span:first-child{transform:translateY(4px) rotate(45deg)}
+  .bar button[aria-expanded=true] span+span{transform:translateY(-4px) rotate(-45deg)}
   #about{display:block;padding:46px 0 32px}
   h1{font-size:clamp(40px,12vw,66px);margin-bottom:19px}
   .intro p{font-size:16.5px;line-height:1.6;max-width:none}
@@ -107,5 +107,46 @@ footer a{font-size:14px}
   .byline{font-size:14px}
   footer a{font-size:13px}
 }
-@media(min-width:761px){button{display:none}}
+@media(min-width:761px){.bar button{display:none}}
 @media(prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:32% 1fr;gap:7%}
+.contact-copy p{margin:0 0 16px;font-size:18px;line-height:1.55;max-width:31ch}
+.contact-copy a{display:inline-flex;align-items:center;gap:9px;font-weight:500;font-size:15px}
+#contact-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 20px;align-content:start}
+#contact-form .wide{grid-column:1/-1}
+#contact-form label{font-size:14px;font-weight:500;color:var(--ink)}
+#contact-form input:not([hidden]),#contact-form textarea{
+  display:block;width:100%;margin-top:5px;border:1px solid #adb9cb;
+  background:#fff;border-radius:6px;color:var(--ink);font:400 16px/1.5 'Helvetica Neue',Arial,sans-serif;
+  padding:10px 12px
+}
+#contact-form textarea{resize:vertical;min-height:110px}
+#contact-form :is(input,textarea):focus{outline:2px solid #204fc12e;outline-offset:1px;border-color:var(--blue)}
+.send-row{display:flex;align-items:center;gap:18px}
+.send-row small{color:var(--muted);font-size:13px;line-height:1.45;max-width:38ch}
+.send-row button{
+  display:inline-flex;align-items:center;justify-content:center;gap:12px;
+  flex:none;padding:12px 19px;min-height:46px;border:0;border-radius:6px;background:var(--blue);
+  color:white;cursor:pointer;font:500 15px/1.4 'Helvetica Neue',Arial,sans-serif
+}
+.send-row button:hover{background:#163d9a}
+.send-row button:disabled{background:#536587;cursor:wait}
+#contact-form [role=status]{margin:0;font-size:15px;color:var(--blue)}
+#contact-form [role=status]:empty{display:none}
+#contact-form [role=status][data-state=error]{color:#a03928}
+#contact-form [role=status][data-state=success]{color:#186341}
+@media(min-width:761px) and (max-width:930px){
+  .bar{gap:20px}nav{gap:16px}nav a{font-size:14px}
+  .contact-grid{grid-template-columns:34% 1fr;gap:5%}
+}
+@media(max-width:760px){
+  .contact-grid{grid-template-columns:100%;gap:24px}
+  .contact-copy p{font-size:16px;max-width:unset;margin-bottom:9px}
+}
+@media(max-width:540px){
+  #contact-form{grid-template-columns:100%;gap:14px}
+  .send-row{flex-direction:column;align-items:stretch;gap:10px}
+  .send-row small{max-width:none;text-align:center}
+}

@@ -8,8 +8,8 @@
   <meta name="theme-color" content="#fcfcfa">
   <link rel="canonical" href="https://parsashahkar21.github.io/">
   <link rel="icon" href="mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="style.css">
-  <script defer src="page.js"></script>
+  <link rel="stylesheet" href="style.css?v=contact1">
+  <script defer src="page.js?v=contact1"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
@@ -28,6 +28,7 @@
     <a href="#education">Education</a>
     <a href="#teaching">Teaching</a>
     <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
   </nav>
   <a class="cv" href="Parsa-Shahkar-CV.pdf" download>Download CV <svg aria-hidden="true"><use href="#download"/></svg></a>
   <button type="button" aria-label="Navigation menu" aria-controls="nav" aria-expanded="false" hidden><span></span><span></span></button>
@@ -39,7 +40,7 @@
       <p>I’m a computer science undergraduate at <a href="https://aut.ac.ir/">Amirkabir University of Technology</a> in Tehran. My research focuses on <strong>reinforcement learning</strong> and <strong>algorithmic game theory</strong>.</p>
       <p>In an ongoing project, I’m exploring how learning agents can share radio resources in 6G networks and adapt to changes in traffic and channel conditions.</p>
       <div class="social">
-        <a href="mailto:shahkarparsa@gmail.com"><svg aria-hidden="true"><use href="#email"/></svg>shahkarparsa@gmail.com</a>
+        <a href="mailto:shahkarparsa21@gmail.com"><svg aria-hidden="true"><use href="#email"/></svg>shahkarparsa21@gmail.com</a>
         <a href="https://github.com/parsashahkar21"><svg aria-hidden="true"><use href="#github"/></svg>GitHub<svg class="ext" aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </div>
@@ -124,7 +125,36 @@
       <p>A Python tool for finding similar documents in English and Persian using MinHash, TF-IDF-weighted SimHash and locality-sensitive hashing.</p></div>
     </div>
   </section>
+  <section id="contact" aria-labelledby="contact-title">
+    <h2 id="contact-title">Contact</h2>
+    <div class="contact-grid">
+      <div class="contact-copy">
+        <p>Have a question about my research or code? I’d be glad to hear from you.</p>
+        <a href="mailto:shahkarparsa21@gmail.com"><svg aria-hidden="true"><use href="#email"/></svg>shahkarparsa21@gmail.com</a>
+      </div>
+      <form id="contact-form" method="post" action="https://formsubmit.co/shahkarparsa21@gmail.com" aria-label="Send a message to Parsa">
+        <input type="hidden" name="_subject" value="New message from Parsa Shahkar’s website">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_url" value="https://parsashahkar21.github.io/">
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label>Your name
+          <input name="name" autocomplete="name" dir="auto" maxlength="100" required>
+        </label>
+        <label>Your email
+          <input type="email" name="email" autocomplete="email" maxlength="254" required>
+        </label>
+        <label class="wide">Message
+          <textarea name="message" rows="5" maxlength="5000" dir="auto" required></textarea>
+        </label>
+        <div class="wide send-row">
+          <button type="submit">Send message <svg aria-hidden="true"><use href="#arrow"/></svg></button>
+          <small>FormSubmit forwards your details and message to my inbox.</small>
+        </div>
+        <p class="wide" role="status" aria-live="polite" aria-atomic="true"></p>
+      </form>
+    </div>
+  </section>
 </main>
-<footer class="wrap"><a href="mailto:shahkarparsa@gmail.com">shahkarparsa@gmail.com</a><a href="#about">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
+<footer class="wrap"><a href="mailto:shahkarparsa21@gmail.com">shahkarparsa21@gmail.com</a><a href="#about">Back to top <svg aria-hidden="true"><use href="#up"/></svg></a></footer>
 </body>
 </html>
